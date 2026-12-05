@@ -29,6 +29,8 @@ Artifact homes by lifetime:
 | ticket | plan mode, then `/implement` / `/tdd` | code + tests |
 | code done | `/code-review` | review in the PR |
 
+When a stage could use more than one agent (a design with no clear winner, parallel tickets, a hard fix, a large review), see [orchestration-patterns.md](orchestration-patterns.md).
+
 Tickets must be self-sufficient: a ticket that needs its parent spec to be
 actionable is defective.
 
@@ -38,8 +40,8 @@ Each stage publishes a **new** issue rather than relabeling the last one, so
 every stage keeps its own body, comments, and edit history. Carry the chain in
 the new issue's body as a plain reference — `Intent: #<n>` on a spec, `Spec: #<n>`
 on a ticket — which GitHub renders as a cross-reference on the issue it names.
-These are references, not sub-issues: a spec is the successor of its intent, not
-a child of it.
+
+Also make each new issue a GitHub sub-issue of the one it names, in the same step that opens it: a spec under its intent, a ticket under its spec (the command is in `docs/agents/issue-tracker.md`). Intent ⊃ spec ⊃ tickets is then one tree, so any piece of work can be traced back to the idea it came from. The body reference stays: it is the drift guard below.
 
 Close the predecessor once its successor exists. The intent closes when its spec
 issue opens; the link preserves the trail, and the open `intent` queue stays a

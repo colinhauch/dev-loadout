@@ -16,7 +16,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage. If the spec answers an intent issue, put `Intent: #<n>` in its body and, in the same step, make the spec a sub-issue of that intent (the issue tracker doc gives the command).
 
 <spec-template>
 

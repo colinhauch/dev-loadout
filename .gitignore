@@ -147,3 +147,6 @@ vite.config.ts.timestamp-*
 
 # Claude Code worktrees
 .claude/worktrees/
+
+# Personal Claude Code permissions
+.claude/settings.local.json

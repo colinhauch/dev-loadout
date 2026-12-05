@@ -47,9 +47,7 @@ Three label axes carry the state, all defined in `docs/agents/triage-labels.md`:
 been evaluated by anyone. An idea that does not survive is closed as `wontfix`.
 
 Each stage opens a **new** issue linked to the one before, and closes its
-predecessor. `Intent: #<n>` in a spec's body, `Spec: #<n>` in a ticket's — plain
-references, not sub-issues, which GitHub renders as cross-references on the
-issue they name.
+predecessor. `Intent: #<n>` in a spec's body, `Spec: #<n>` in a ticket's — plain references, which GitHub renders as cross-references on the issue they name. Each new issue is also a sub-issue of its predecessor (a spec under its intent, a ticket under its spec), so intent ⊃ spec ⊃ tickets is one tree.
 
 ### 1. Capture → `intent` issue
 Run `/intent`. It brainstorms the raw idea with you, then opens a GitHub issue
@@ -69,8 +67,7 @@ stage 3.
 A working session takes one cleared intent, grills it (`/grill-me`,
 `/grill-with-docs`, constrained by `GLOSSARY.md` and the `domain-modeling` /
 `codebase-design` skills), then `/to-spec` publishes a **new** issue labeled
-`spec` and `ready-for-agent`, carrying `Intent: #<n>` in its body. Close the
-intent. The link is the drift guard: a reviewer checking whether the spec still
+`spec` and `ready-for-agent`, carrying `Intent: #<n>` in its body, and adds it as a sub-issue of the intent. Close the intent. The link is the drift guard: a reviewer checking whether the spec still
 answers what was asked opens the intent rather than trusting a paraphrase.
 Resolve flagged concerns before anything gets cut.
 
